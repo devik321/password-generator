@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Secure Password Generator - Create strong, random passwords with customizable options">
+    <meta name="theme-color" content="#667eea">
+    <title>Ultimate Password Generator</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Dark Mode Toggle -->
+    <button id="dark-mode-toggle" class="dark-mode-toggle" title="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <div class="generator-box">
+            <div class="header">
+                <h1>
+                    <img src="favicon.svg" alt="Lock" class="header-icon">
+                    Password Generator
+                </h1>
+                <p class="subtitle">Create strong, secure passwords instantly</p>
+            </div>
+            
+            <!-- Password Display -->
+            <div class="password-display">
+                <input type="text" id="password" readonly placeholder="Your password will appear here">
+                <div class="password-actions">
+                    <button id="copy-btn" title="Copy to clipboard">
+                        <i class="far fa-copy"></i>
+                    </button>
+                    <button id="refresh-btn" title="Generate new password">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button id="visibility-toggle" title="Show/Hide password">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Password Details -->
+            <div class="password-details" id="password-details">
+                <div class="detail-item">
+                    <i class="fas fa-key"></i>
+                    <span>Length: <strong id="detail-length">12</strong></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-clock"></i>
+                    <span>Entropy: <strong id="detail-entropy">~71 bits</strong></span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Time to crack: <strong id="detail-crack-time">~3 years</strong></span>
+                </div>
+            </div>
+
+            <!-- Mode Selection -->
+            <div class="mode-selection">
+                <button class="mode-btn active" data-mode="random">
+                    <i class="fas fa-random"></i> Random
+                </button>
+                <button class="mode-btn" data-mode="pronounceable">
+                    <i class="fas fa-language"></i> Pronounceable
+                </button>
+                <button class="mode-btn" data-mode="pin">
+                    <i class="fas fa-th"></i> PIN
+                </button>
+            </div>
+
+            <!-- Password Length -->
+            <div class="length-control">
+                <div class="length-header">
+                    <label>Password Length</label>
+                    <div class="length-display">
+                        <button id="decrease-length" class="length-btn">-</button>
+                        <span id="length-value">12</span>
+                        <button id="increase-length" class="length-btn">+</button>
+                    </div>
+                </div>
+                <input type="range" id="length-slider" min="4" max="64" value="12">
+                <div class="length-labels">
+                    <span>4</span>
+                    <span>34</span>
+                    <span>64</span>
+                </div>
+            </div>
+
+            <!-- Character Options -->
+            <div class="options">
+                <h3>Character Types</h3>
+                <div class="options-grid">
+                    <div class="option">
+                        <input type="checkbox" id="uppercase" checked>
+                        <label for="uppercase">
+                            <i class="fas fa-font"></i>
+                            <span>Uppercase</span>
+                            <small>A-Z</small>
+                        </label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="lowercase" checked>
+                        <label for="lowercase">
+                            <i class="fas fa-font"></i>
+                            <span>Lowercase</span>
+                            <small>a-z</small>
+                        </label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="numbers" checked>
+                        <label for="numbers">
+                            <i class="fas fa-hashtag"></i>
+                            <span>Numbers</span>
+                            <small>0-9</small>
+                        </label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="symbols">
+                        <label for="symbols">
+                            <i class="fas fa-asterisk"></i>
+                            <span>Symbols</span>
+                            <small>!@#$%</small>
+                        </label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="similar">
+                        <label for="similar">
+                            <i class="fas fa-eye-slash"></i>
+                            <span>Exclude Similar</span>
+                            <small>i,l,1,L,o,0,O</small>
+                        </label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="ambiguous" checked>
+                        <label for="ambiguous">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Avoid Ambiguous</span>
+                            <small>{}[]()/\'"`~,;:.<></small>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Strength Indicator -->
+            <div class="strength-section">
+                <h3>Password Strength</h3>
+                <div class="strength-bar-container">
+                    <div class="strength-bar">
+                        <div id="strength-indicator" class="strength-fill"></div>
+                    </div>
+                    <span id="strength-text">Medium</span>
+                </div>
+                <div class="strength-checklist" id="strength-checklist">
+                    <div class="check-item" id="check-length">
+                        <i class="fas fa-times-circle"></i>
+                        <span>At least 8 characters</span>
+                    </div>
+                    <div class="check-item" id="check-uppercase">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Contains uppercase letters</span>
+                    </div>
+                    <div class="check-item" id="check-lowercase">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Contains lowercase letters</span>
+                    </div>
+                    <div class="check-item" id="check-numbers">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Contains numbers</span>
+                    </div>
+                    <div class="check-item" id="check-symbols">
+                        <i class="fas fa-times-circle"></i>
+                        <span>Contains symbols</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <button id="generate-btn" class="generate-btn">
+                <i class="fas fa-bolt"></i> Generate Password
+            </button>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button id="export-btn" class="action-btn" title="Export passwords">
+                    <i class="fas fa-download"></i> Export
+                </button>
+                <button id="import-btn" class="action-btn" title="Import passwords">
+                    <i class="fas fa-upload"></i> Import
+                </button>
+                <input type="file" id="import-file" accept=".json,.csv,.txt" hidden>
+            </div>
+
+            <!-- Password History -->
+            <div class="history-section">
+                <div class="history-header">
+                    <h3>Password History</h3>
+                    <span id="history-count">0 passwords</span>
+                </div>
+                <div id="history-list" class="history-list"></div>
+                <button id="clear-history" class="clear-btn">
+                    <i class="fas fa-trash"></i> Clear History
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
